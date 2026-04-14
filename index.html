@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Centro de Estética Pet Líder</title>
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/home.css" />
+  </head>
+  <body>
+    <nav id="navbar">
+      <div class="nav-wrap">
+        <a class="logo" href="index.html">
+          <div class="logo-icon logo-icon-img">
+            <img src="img/logo.jpg" alt="Pet Líder Logo" />
+          </div>
+          <div class="logo-txt">
+            <span>Centro de Estética</span><span>Pet Líder</span>
+          </div>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#inicio" class="active">Início</a></li>
+          <li><a href="servicos.html">Serviços</a></li>
+          <li><a href="unidade.html">Nossa Unidade</a></li>
+          <li><a href="#contato" class="nav-cta">Fale Conosco</a></li>
+        </ul>
+        <button class="hamburger" id="hambBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero-glow"></div>
+      <div class="hero-topbar"></div>
+      <div class="hero-body">
+        <div class="hero-txt rev">
+          <div class="hero-badge">
+            <span>Estética &amp; Bem-Estar Pet</span>
+          </div>
+          <h1>Cuidado <em>premium</em><br />para quem<br />você ama</h1>
+          <div class="hero-line"></div>
+          <p class="hero-desc">
+            Tratamentos especializados, produtos selecionados e uma equipe
+            apaixonada. Seu pet merece o melhor — e nós entregamos.
+          </p>
+          <div class="hero-btns">
+            <a
+              href="https://wa.me/5511964944201?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20hor%C3%A1rio!"
+              target="_blank"
+              class="btn-gold"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+                />
+              </svg>
+              Agendar pelo WhatsApp
+            </a>
+            <a href="servicos.html" class="btn-ghost">Ver Serviços</a>
+          </div>
+        </div>
+        <div class="carousel-wrap rev d2">
+          <div class="carousel-box">
+            <div class="c-track" id="cTrack">
+              <div class="c-slide c-slide-foto">
+                <img src="img/Pet1.jpg" alt="Pet feliz" />
+              </div>
+              <div class="c-slide c-slide-foto">
+                <img src="img/Pet2.jpg" alt="Pet feliz" />
+              </div>
+              <div class="c-slide c-slide-foto">
+                <img src="img/Pet3.jpg" alt="Pet feliz" />
+              </div>
+              <div class="c-slide c-slide-foto">
+                <img src="img/Pet4.jpg" alt="Pet feliz" />
+              </div>
+              <div class="c-slide c-slide-foto">
+                <img src="img/Pet5.jpg" alt="Pet feliz" />
+              </div>
+              <div class="c-slide c-slide-foto">
+                <img src="img/Pet6.jpg" alt="Pet feliz" />
+              </div>
+              <div class="c-slide c-slide-foto">
+                <img src="img/Pet7.jpg" alt="Pet feliz" />
+              </div>
+            </div>
+            <button class="c-btn c-prev" onclick="moveC(-1)">&#8249;</button>
+            <button class="c-btn c-next" onclick="moveC(1)">&#8250;</button>
+            <div class="c-dots" id="cDots"></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-foot">
+        <div class="hero-foot-inner">
+          <div class="hfi">
+            <div class="hfi-ico">
+              <svg viewBox="0 0 24 24">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+            </div>
+            <div>
+              <strong>Atendimento Premium</strong
+              ><span>Qualidade em cada visita</span>
+            </div>
+          </div>
+          <div class="hfi">
+            <div class="hfi-ico">
+              <svg viewBox="0 0 24 24">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
+            </div>
+            <div>
+              <strong>Produtos Selecionados</strong
+              ><span>Marcas de confiança</span>
+            </div>
+          </div>
+          <div class="hfi">
+            <div class="hfi-ico">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                />
+              </svg>
+            </div>
+            <div>
+              <strong>Agendamento Fácil</strong
+              ><span>Direto pelo WhatsApp</span>
+            </div>
+          </div>
+          <div class="hfi">
+            <div class="hfi-ico">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+                />
+              </svg>
+            </div>
+            <div>
+              <strong>Equipe Apaixonada</strong
+              ><span>Amor em cada serviço</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section class="sec-serv" id="servicos" style="position: relative">
+      <div class="paw-canvas"></div>
+      <div class="wrap">
+        <div class="serv-head">
+          <div>
+            <div class="s-tag">O que oferecemos</div>
+            <h2 class="s-title">Serviços com<br />carinho &amp; excelência</h2>
+          </div>
+          <p class="s-sub">
+            Cada atendimento é pensado para proporcionar conforto, higiene e
+            beleza ao seu pet — com produtos premium e muito amor.
+          </p>
+        </div>
+        <div class="serv-grid">
+          <div class="serv-card rev">
+            <div class="serv-ico">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4 3 4 4 4 4v2a2 2 0 0 0 2 2h1"
+                />
+                <path d="M9 18H4a2 2 0 0 1-2-2v-1a5 5 0 0 1 5-5h3" />
+                <circle cx="16" cy="16" r="6" />
+                <path d="M16 12v4l2 2" />
+              </svg>
+            </div>
+            <h3>Banho</h3>
+            <p>
+              Banho completo com shampoo e condicionador premium, secagem
+              profissional e escovação para um pelo macio e perfumado.
+            </p>
+            <a
+              href="https://wa.me/5511964944201?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20Banho!"
+              target="_blank"
+              class="serv-link"
+              >Agendar agora →</a
+            >
+          </div>
+
+          <div class="serv-card rev d1">
+            <div class="serv-ico">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="6" cy="6" r="3" />
+                <path d="M8.12 8.12 12 12M20 4 8.12 15.88" />
+                <circle cx="18" cy="18" r="3" />
+                <path d="M11.88 11.88 16 16" />
+              </svg>
+            </div>
+            <h3>Banho &amp; Tosa Higiênica</h3>
+            <p>
+              Banho completo com tosa higiênica nas regiões sensíveis — barriga,
+              patas e região íntima — para o conforto e saúde do pet.
+            </p>
+            <a
+              href="https://wa.me/5511964944201?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20Banho%20e%20Tosa%20Higi%C3%AAnica!"
+              target="_blank"
+              class="serv-link"
+              >Agendar agora →</a
+            >
+          </div>
+
+          <div class="serv-card rev d2">
+            <div class="serv-ico">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+                />
+              </svg>
+            </div>
+            <h3>Banho &amp; Tosa na Máquina</h3>
+            <p>
+              Banho completo com tosa uniforme na máquina, ideal para manter o
+              pelo curto, fresco e de fácil manutenção.
+            </p>
+            <a
+              href="https://wa.me/5511964944201?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20Banho%20e%20Tosa%20na%20M%C3%A1quina!"
+              target="_blank"
+              class="serv-link"
+              >Agendar agora →</a
+            >
+          </div>
+
+          <div class="serv-card rev">
+            <div class="serv-ico">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"
+                />
+                <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                <line x1="12" y1="12" x2="12" y2="12.01" />
+              </svg>
+            </div>
+            <h3>Banho &amp; Tosa na Tesoura</h3>
+            <p>
+              Banho completo com tosa artesanal na tesoura, modelada e
+              personalizada conforme a raça e o estilo desejado pelo tutor.
+            </p>
+            <a
+              href="https://wa.me/5511964944201?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20Banho%20e%20Tosa%20na%20Tesoura!"
+              target="_blank"
+              class="serv-link"
+              >Agendar agora →</a
+            >
+          </div>
+
+          <div class="serv-card rev d1">
+            <div class="serv-ico">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"
+                />
+              </svg>
+            </div>
+            <h3>Trimming</h3>
+            <p>
+              Técnica especializada de remoção manual do pelo morto em raças de
+              pelo duro, realçando a textura natural e a beleza da pelagem.
+            </p>
+            <a
+              href="https://wa.me/5511964944201?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20Trimming!"
+              target="_blank"
+              class="serv-link"
+              >Agendar agora →</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POR QUE NOS ESCOLHER — fundo marrom com carrossel de fotos -->
+    <section class="sec-porque">
+      <div class="porque-inner">
+        <!-- Texto + cards -->
+        <div class="porque-conteudo rev">
+          <div class="s-tag porque-tag">Por que nos escolher</div>
+          <h2 class="s-title porque-titulo">
+            O cuidado que<br />seu pet merece
+          </h2>
+          <div class="gold-bar"></div>
+          <div class="porque-grid">
+            <div class="porque-card">
+              <div class="porque-ico">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+                  />
+                </svg>
+              </div>
+              <h3>Amor por animais</h3>
+              <p>
+                Nossa equipe é formada por pessoas que amam pets de verdade.
+                Cada atendimento é feito com afeto, paciência e dedicação.
+              </p>
+            </div>
+            <div class="porque-card">
+              <div class="porque-ico">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                  />
+                </svg>
+              </div>
+              <h3>Profissionais experientes</h3>
+              <p>
+                Anos de experiência em estética pet, técnicas atualizadas e
+                produtos premium para garantir o melhor resultado.
+              </p>
+            </div>
+            <div class="porque-card">
+              <div class="porque-ico">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <h3>Ambiente seguro</h3>
+              <p>
+                Espaço limpo, organizado e pensado para o conforto dos pets. Seu
+                animal está em boas mãos aqui.
+              </p>
+            </div>
+            <div class="porque-card">
+              <div class="porque-ico">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+                  />
+                </svg>
+              </div>
+              <h3>Agendamento fácil</h3>
+              <p>
+                Marque pelo WhatsApp em segundos, sem filas, sem complicação.
+                Respondemos rapidinho!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carrossel de fotos — mesmo estilo do hero -->
+        <div class="fc-wrap rev d1">
+          <div class="fc-box">
+            <div class="fc-track" id="fcTrack">
+              <div class="fc-slide">
+                <img src="img/foto1.jpg" alt="Profissional com pet" />
+              </div>
+              <div class="fc-slide">
+                <img src="img/foto2.jpg" alt="Cuidado e carinho" />
+              </div>
+              <div class="fc-slide">
+                <img src="img/foto3.jpg" alt="Tosa profissional" />
+              </div>
+            </div>
+            <button class="fc-btn fc-prev" onclick="moveFc(-1)">&#8249;</button>
+            <button class="fc-btn fc-next" onclick="moveFc(1)">&#8250;</button>
+            <div class="fc-dots" id="fcDots"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="sec-cont" id="contato" style="position: relative">
+      <div class="paw-canvas"></div>
+      <div class="cont-inner">
+        <div class="cont-info rev">
+          <div class="s-tag">Entre em contato</div>
+          <h2 class="s-title">Agende pelo<br />WhatsApp</h2>
+          <div class="gold-bar"></div>
+          <p>Mande uma mensagem e nós responderemos rapidinho!</p>
+          <div class="cont-items">
+            <div class="cont-item">
+              <div class="cont-ico">
+                <svg viewBox="0 0 24 24">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <span>Rua Campo Novo do Sul, 186</span>
+            </div>
+            <div class="cont-item">
+              <div class="cont-ico">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </div>
+              <span>Seg–Sex: 8h30 às 17h30 | Sáb: 8h às 15h</span>
+            </div>
+            <div class="cont-item">
+              <div class="cont-ico">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 10a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+                  />
+                </svg>
+              </div>
+              <span>(11) 96494-4201</span>
+            </div>
+          </div>
+        </div>
+        <div class="form-box rev d1">
+          <h3>Envie sua mensagem</h3>
+          <div class="f-row">
+            <div class="f-group">
+              <label>Seu nome</label
+              ><input
+                type="text"
+                id="nome"
+                placeholder="Como podemos te chamar?"
+              />
+            </div>
+            <div class="f-group">
+              <label>Nome do pet</label
+              ><input
+                type="text"
+                id="petNome"
+                placeholder="Qual o nome do peludo?"
+              />
+            </div>
+          </div>
+          <div class="f-row">
+            <div class="f-group">
+              <label>Raça do pet</label
+              ><input type="text" id="raca" placeholder="Ex: Golden, SRD..." />
+            </div>
+            <div class="f-group">
+              <label>Serviço desejado</label>
+              <select id="servico">
+                <option value="">Selecione...</option>
+                <option>Banho</option>
+                <option>Banho e Tosa Higiênica</option>
+                <option>Banho e Tosa na Máquina</option>
+                <option>Banho e Tosa na Tesoura</option>
+                <option>Trimming</option>
+              </select>
+            </div>
+          </div>
+          <div class="f-group" id="adicionais-wrap">
+            <label
+              >Adicionais
+              <span
+                style="
+                  font-size: 10px;
+                  color: rgba(107, 61, 38, 0.5);
+                  font-weight: 400;
+                  letter-spacing: 0;
+                  text-transform: none;
+                "
+                >(opcional — requer serviço acima)</span
+              ></label
+            >
+            <div id="adicionais-lista">
+              <div
+                class="adic-row"
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  margin-bottom: 8px;
+                "
+              >
+                <select class="adic-select" style="flex: 1">
+                  <option value="">Sem adicional</option>
+                  <option>Hidratação</option>
+                  <option>Desembolamento</option>
+                  <option>Banho Antipulga</option>
+                  <option>Higiene Bucal</option>
+                </select>
+                <button
+                  type="button"
+                  onclick="adicionarAdic()"
+                  title="Adicionar mais um adicional"
+                  style="
+                    width: 36px;
+                    height: 36px;
+                    border-radius: 50%;
+                    background: linear-gradient(
+                      135deg,
+                      var(--mel),
+                      var(--mel2)
+                    );
+                    border: none;
+                    color: var(--marrom);
+                    font-size: 22px;
+                    font-weight: 700;
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-shrink: 0;
+                    line-height: 1;
+                    transition: transform 0.2s;
+                  "
+                  onmouseover="this.style.transform='scale(1.12)'"
+                  onmouseout="this.style.transform='scale(1)'"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="f-row">
+            <div class="f-group">
+              <label>Dia de preferência</label
+              ><input type="date" id="dia" /><span
+                class="f-err"
+                id="errDia"
+              ></span>
+            </div>
+            <div class="f-group">
+              <label>Horário</label
+              ><select id="hora">
+                <option value="">Selecione...</option>
+                <option>08:30</option>
+                <option>09:00</option>
+                <option>09:30</option>
+                <option>10:00</option>
+                <option>10:30</option>
+                <option>11:00</option>
+                <option>11:30</option>
+                <option>13:00</option>
+                <option>13:30</option>
+                <option>14:00</option>
+                <option>14:30</option>
+                <option>15:00</option>
+                <option>15:30</option>
+                <option>16:00</option>
+                <option>16:30</option>
+                <option>17:00</option>
+                <option>17:30</option>
+              </select>
+            </div>
+          </div>
+          <div class="f-group">
+            <label>Mensagem (opcional)</label
+            ><textarea
+              id="msg"
+              placeholder="Nos conte mais sobre o seu pet..."
+            ></textarea>
+          </div>
+          <button class="btn-wapp btn-wapp-form" onclick="enviarWapp()">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+              /></svg
+            >Enviar pelo WhatsApp
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="foot-top">
+        <div class="foot-brand">
+          <a class="logo" href="index.html">
+            <div class="logo-icon logo-icon-img">
+              <img src="img/logo.jpg" alt="Pet Líder Logo" />
+            </div>
+            <div class="logo-txt">
+              <span>Centro de Estética</span
+              ><span style="color: var(--creme)">Pet Líder</span>
+            </div>
+          </a>
+          <p>
+            Cuidado especializado e carinho genuíno para o bem-estar do seu pet.
+          </p>
+        </div>
+        <div class="foot-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="servicos.html">Serviços</a></li>
+            <li><a href="unidade.html">Nossa Unidade</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Horário</h4>
+          <ul>
+            <li><a href="#">Seg – Sex: 8h30 às 17h30</a></li>
+            <li><a href="#">Sábado: 8h às 15h</a></li>
+            <li><a href="#">Domingo: Fechado</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Contato &amp; Redes</h4>
+          <ul>
+            <li>
+              <a href="https://wa.me/5511964944201" target="_blank"
+                >(11) 96494-4201</a
+              >
+            </li>
+            <li><a href="#">Rua Campo Novo do Sul, 186</a></li>
+            <li>
+              <a
+                href="https://www.instagram.com/centrodeesteticapetlider"
+                target="_blank"
+                >Instagram @petlider</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bot">
+        <p>
+          &copy; 2025 Centro de Estética Pet Líder. Todos os direitos
+          reservados.
+        </p>
+        <p>Feito com cuidado e dedicação</p>
+      </div>
+    </footer>
+
+    <script src="js/nav.js"></script>
+    <script src="js/carousel.js"></script>
+    <script src="js/form.js"></script>
+  </body>
+</html>
+Unable to resolve nonexistent file 'vscode-remote://27h9vd/nodebox/css'

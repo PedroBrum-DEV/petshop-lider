@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nossa Unidade — Pet Líder</title>
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/unidade.css" />
+    <style>
+      :root {
+        --bege: #d4b896;
+        --creme: #f5eee4;
+        --marrom: #2e1a0e;
+        --marrom-m: #6b3d26;
+        --marrom-c: #a0623a;
+        --mel: #d4a843;
+        --mel2: #e8c87a;
+        --texto: #3b2010;
+        --branco: #fdfaf6;
+        --px: clamp(20px, 5vw, 80px);
+        --py: clamp(48px, 7vw, 80px);
+        --mw: 1300px;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Jost", sans-serif;
+        background: var(--branco);
+        color: var(--texto);
+        overflow-x: hidden;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        background: rgba(253, 250, 246, 0.97);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(212, 184, 150, 0.25);
+        transition: box-shadow 0.3s;
+      }
+      .nav-wrap {
+        max-width: var(--mw);
+        margin: 0 auto;
+        padding: 14px var(--px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+      }
+      .logo-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        background: linear-gradient(135deg, var(--mel), var(--mel2), #c8960a);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 12px rgba(212, 168, 67, 0.35);
+      }
+      .logo-icon svg {
+        width: 22px;
+        height: 22px;
+        stroke: #2e1a0e;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .logo-txt {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+      }
+      .logo-txt span:first-child {
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--mel);
+      }
+      .logo-txt span:last-child {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(16px, 2vw, 20px);
+        font-weight: 700;
+        color: var(--marrom);
+      }
+      .nav-links {
+        display: flex;
+        gap: clamp(18px, 3vw, 36px);
+        list-style: none;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: var(--marrom);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        position: relative;
+        transition: color 0.3s;
+        white-space: nowrap;
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 1.5px;
+        background: var(--mel);
+        transition: width 0.3s;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--mel);
+      }
+      .nav-links a:hover::after,
+      .nav-links a.active::after {
+        width: 100%;
+      }
+      .nav-cta {
+        background: var(--marrom) !important;
+        color: var(--creme) !important;
+        padding: 9px 22px !important;
+        border-radius: 2px;
+      }
+      .nav-cta:hover {
+        background: var(--marrom-m) !important;
+      }
+      .nav-cta::after {
+        display: none !important;
+      }
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 4px;
+      }
+      .hamburger span {
+        width: 24px;
+        height: 2px;
+        background: var(--marrom);
+        display: block;
+      }
+
+      /* ── PAGE HERO ── */
+      .page-hero {
+        background: var(--marrom);
+        padding: clamp(110px, 15vh, 150px) var(--px) clamp(56px, 8vw, 88px);
+        position: relative;
+        overflow: hidden;
+      }
+      .page-hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--mel),
+          var(--mel2),
+          var(--mel),
+          transparent
+        );
+        opacity: 0.6;
+      }
+      .hero-glow {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+            circle at 10% 60%,
+            rgba(212, 168, 67, 0.12) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 90% 30%,
+            rgba(212, 184, 150, 0.06) 0%,
+            transparent 40%
+          );
+      }
+      .hero-deco {
+        position: absolute;
+        right: var(--px);
+        bottom: -20px;
+        opacity: 0.05;
+        pointer-events: none;
+      }
+      .hero-deco svg {
+        width: clamp(180px, 22vw, 300px);
+        height: clamp(180px, 22vw, 300px);
+        stroke: var(--mel2);
+        fill: none;
+        stroke-width: 0.6;
+      }
+      .hero-inner {
+        max-width: var(--mw);
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+      }
+      .breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+      .breadcrumb a {
+        color: rgba(212, 168, 67, 0.55);
+        text-decoration: none;
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        transition: color 0.2s;
+      }
+      .breadcrumb a:hover {
+        color: var(--mel);
+      }
+      .breadcrumb span {
+        color: rgba(212, 168, 67, 0.25);
+        font-size: 11px;
+      }
+      .breadcrumb span:last-child {
+        color: var(--mel2);
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: end;
+        gap: 40px;
+      }
+      .hero-left h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(36px, 5.5vw, 66px);
+        font-weight: 700;
+        color: var(--creme);
+        line-height: 1.05;
+        margin-bottom: 18px;
+      }
+      .hero-left h1 em {
+        font-style: italic;
+        color: var(--mel2);
+      }
+      .hero-left p {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(17px, 2vw, 21px);
+        color: rgba(245, 238, 228, 0.6);
+        line-height: 1.75;
+        max-width: 560px;
+      }
+      .hero-badge {
+        background: rgba(212, 168, 67, 0.1);
+        border: 1px solid rgba(212, 168, 67, 0.25);
+        padding: clamp(20px, 3vw, 32px) clamp(24px, 3.5vw, 40px);
+        border-radius: 4px;
+        text-align: center;
+        flex-shrink: 0;
+      }
+      .hero-badge-icon {
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(135deg, var(--mel), var(--mel2));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 12px;
+      }
+      .hero-badge-icon svg {
+        width: 24px;
+        height: 24px;
+        stroke: #2e1a0e;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .hero-badge strong {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(14px, 1.8vw, 18px);
+        color: var(--creme);
+        display: block;
+        margin-bottom: 4px;
+      }
+      .hero-badge span {
+        font-size: 11px;
+        color: rgba(212, 168, 67, 0.55);
+        letter-spacing: 1px;
+      }
+
+      /* ── INFO CARDS ── */
+      .sec-info {
+        background: var(--branco);
+      }
+      .info-wrap {
+        max-width: var(--mw);
+        margin: 0 auto;
+      }
+      .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(24px, 4vw, 48px);
+        align-items: start;
+      }
+
+      /* Card de endereço e detalhes */
+      .info-card {
+        background: var(--creme);
+        padding: clamp(28px, 4vw, 48px);
+        border-radius: 4px;
+        border-left: 4px solid var(--mel);
+      }
+      .info-card-title {
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--mel);
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .info-card-title::before {
+        content: "";
+        width: 20px;
+        height: 1.5px;
+        background: var(--mel);
+      }
+      .info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 16px 0;
+        border-bottom: 1px solid rgba(212, 168, 67, 0.15);
+      }
+      .info-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .info-ico {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(212, 168, 67, 0.18),
+          rgba(212, 168, 67, 0.08)
+        );
+        border: 1px solid rgba(212, 168, 67, 0.25);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .info-ico svg {
+        width: 18px;
+        height: 18px;
+        stroke: var(--mel);
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .info-txt strong {
+        font-family: "Playfair Display", serif;
+        font-size: 16px;
+        color: var(--marrom);
+        display: block;
+        margin-bottom: 4px;
+      }
+      .info-txt span {
+        font-size: 14px;
+        color: var(--marrom-m);
+        line-height: 1.6;
+      }
+
+      /* Card de como chegar */
+      .como-card {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .como-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(22px, 2.8vw, 32px);
+        font-weight: 700;
+        color: var(--marrom);
+        margin-bottom: 6px;
+      }
+      .como-sub {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 18px;
+        color: var(--marrom-m);
+        line-height: 1.7;
+        margin-bottom: 8px;
+      }
+      .como-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 18px 20px;
+        background: var(--creme);
+        border-radius: 4px;
+        border: 1px solid rgba(212, 168, 67, 0.15);
+        transition: border-color 0.25s;
+      }
+      .como-item:hover {
+        border-color: rgba(212, 168, 67, 0.4);
+      }
+      .como-item-ico {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .como-item-ico svg {
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .como-item-ico.metro {
+        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      }
+      .como-item-ico.metro svg {
+        stroke: white;
+      }
+      .como-item-ico.ponto {
+        background: linear-gradient(135deg, #16a34a, #15803d);
+      }
+      .como-item-ico.ponto svg {
+        stroke: white;
+      }
+      .como-item-ico.ref {
+        background: linear-gradient(135deg, var(--mel), var(--mel2));
+      }
+      .como-item-ico.ref svg {
+        stroke: #2e1a0e;
+      }
+      .como-item-ico.acess {
+        background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      }
+      .como-item-ico.acess svg {
+        stroke: white;
+      }
+      .como-txt strong {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--marrom);
+        display: block;
+        margin-bottom: 3px;
+      }
+      .como-txt span {
+        font-size: 12px;
+        color: var(--marrom-m);
+        line-height: 1.5;
+      }
+      .tempo-pill {
+        margin-left: auto;
+        flex-shrink: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(212, 168, 67, 0.15),
+          rgba(212, 168, 67, 0.08)
+        );
+        border: 1px solid rgba(212, 168, 67, 0.25);
+        padding: 5px 14px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--mel);
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+      }
+
+      /* ── MAPA ── */
+      .sec-mapa {
+        background: var(--creme);
+        padding: var(--py) var(--px);
+      }
+      .mapa-inner {
+        max-width: var(--mw);
+        margin: 0 auto;
+      }
+      .mapa-head {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 24px;
+        margin-bottom: 32px;
+      }
+      .s-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 10px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--mel);
+        margin-bottom: 10px;
+      }
+      .s-tag::before {
+        content: "";
+        width: 22px;
+        height: 1.5px;
+        background: linear-gradient(90deg, var(--mel), var(--mel2));
+      }
+      .s-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(26px, 3.5vw, 40px);
+        font-weight: 700;
+        color: var(--marrom);
+        line-height: 1.15;
+      }
+      .btn-maps {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--marrom);
+        color: var(--creme);
+        padding: 12px 24px;
+        border-radius: 2px;
+        text-decoration: none;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        transition: all 0.3s;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .btn-maps:hover {
+        background: var(--marrom-m);
+        transform: translateY(-2px);
+      }
+      .btn-maps svg {
+        width: 16px;
+        height: 16px;
+        stroke: var(--mel2);
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .mapa-frame {
+        border-radius: 8px;
+        overflow: hidden;
+        border: 2px solid rgba(212, 168, 67, 0.2);
+        box-shadow: 0 8px 40px rgba(59, 35, 20, 0.08);
+      }
+      .mapa-frame iframe {
+        width: 100%;
+        height: clamp(320px, 45vw, 520px);
+        border: none;
+        display: block;
+      }
+
+      /* ── HORÁRIOS ── */
+      .sec-hora {
+        background: var(--marrom);
+        padding: var(--py) var(--px);
+      }
+      .hora-inner {
+        max-width: var(--mw);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(32px, 6vw, 64px);
+        align-items: center;
+      }
+      .hora-txt .s-tag {
+        color: var(--mel2);
+      }
+      .hora-txt .s-title {
+        color: var(--creme);
+        margin-bottom: 12px;
+      }
+      .hora-txt p {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(16px, 2vw, 20px);
+        color: rgba(245, 238, 228, 0.6);
+        line-height: 1.7;
+      }
+      .hora-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .hora-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 24px;
+        border-radius: 4px;
+        border: 1px solid rgba(212, 168, 67, 0.15);
+        transition: background 0.3s;
+      }
+      .hora-card.open {
+        background: rgba(212, 168, 67, 0.1);
+      }
+      .hora-card.closed {
+        background: rgba(255, 255, 255, 0.04);
+      }
+      .hora-dia {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .hora-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      .hora-dot.verde {
+        background: #22c55e;
+      }
+      .hora-dot.cinza {
+        background: rgba(212, 184, 150, 0.3);
+      }
+      .hora-dia-txt strong {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--creme);
+        display: block;
+      }
+      .hora-horario {
+        font-family: "Playfair Display", serif;
+        font-size: 16px;
+        color: var(--mel2);
+      }
+      .hora-tag {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: rgba(212, 184, 150, 0.4);
+      }
+
+      /* ── CTA ── */
+      .sec-cta {
+        background: var(--branco);
+        padding: var(--py) var(--px);
+      }
+      .cta-inner {
+        max-width: var(--mw);
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        flex-wrap: wrap;
+      }
+      .cta-txt h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(26px, 3.5vw, 42px);
+        color: var(--marrom);
+        margin-bottom: 10px;
+      }
+      .cta-txt p {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(17px, 2vw, 20px);
+        color: var(--marrom-m);
+        line-height: 1.6;
+      }
+      .cta-btns {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        flex-shrink: 0;
+      }
+      .btn-wapp {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: #25d366;
+        color: white;
+        padding: 16px 32px;
+        border: none;
+        font-family: "Jost", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.3s;
+        border-radius: 2px;
+        white-space: nowrap;
+      }
+      .btn-wapp:hover {
+        background: #1db954;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+      }
+      .btn-wapp svg {
+        width: 20px;
+        height: 20px;
+        stroke: white;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .btn-serv {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: transparent;
+        color: var(--marrom);
+        padding: 16px 32px;
+        border: 1.5px solid rgba(46, 26, 14, 0.2);
+        font-family: "Jost", sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: all 0.3s;
+        border-radius: 2px;
+        white-space: nowrap;
+      }
+      .btn-serv:hover {
+        border-color: var(--mel);
+        color: var(--mel);
+        transform: translateY(-2px);
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: var(--marrom);
+        padding: clamp(36px, 5vw, 52px) var(--px) clamp(20px, 3vw, 28px);
+        border-top: 2px solid rgba(212, 168, 67, 0.2);
+      }
+      .foot-top {
+        max-width: var(--mw);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+        gap: clamp(28px, 4vw, 48px);
+        padding-bottom: clamp(28px, 4vw, 40px);
+        border-bottom: 1px solid rgba(212, 184, 150, 0.1);
+        margin-bottom: 22px;
+      }
+      .foot-brand p {
+        font-size: 13px;
+        color: rgba(212, 184, 150, 0.6);
+        line-height: 1.8;
+        margin-top: 16px;
+        max-width: 260px;
+      }
+      .foot-col h4 {
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--mel);
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .foot-col h4::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: rgba(212, 168, 67, 0.2);
+      }
+      .foot-col ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .foot-col ul a {
+        color: rgba(212, 184, 150, 0.55);
+        text-decoration: none;
+        font-size: 13px;
+        transition: color 0.2s;
+      }
+      .foot-col ul a:hover {
+        color: var(--mel2);
+      }
+      .foot-bot {
+        max-width: var(--mw);
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .foot-bot p {
+        font-size: 12px;
+        color: rgba(212, 184, 150, 0.3);
+      }
+
+      /* ── REVEAL ── */
+      .rev {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.65s ease, transform 0.65s ease;
+      }
+      .rev.on {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .d1 {
+        transition-delay: 0.1s;
+      }
+      .d2 {
+        transition-delay: 0.2s;
+      }
+      .d3 {
+        transition-delay: 0.3s;
+      }
+      .d4 {
+        transition-delay: 0.4s;
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 1024px) {
+        .nav-links {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .info-grid {
+          grid-template-columns: 1fr;
+        }
+        .hora-inner {
+          grid-template-columns: 1fr;
+        }
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero-badge {
+          display: none;
+        }
+        .mapa-head {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+      }
+      @media (max-width: 768px) {
+        .cta-inner {
+          flex-direction: column;
+          text-align: center;
+        }
+        .cta-btns {
+          justify-content: center;
+        }
+        .foot-bot {
+          justify-content: center;
+          text-align: center;
+        }
+      }
+      @media (max-width: 480px) {
+        .foot-bot {
+          flex-direction: column;
+          gap: 6px;
+        }
+        .btn-wapp,
+        .btn-serv {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav id="navbar">
+      <div class="nav-wrap">
+        <a class="logo" href="index.html">
+          <div class="logo-icon logo-icon-img">
+            <img src="img/logo.jpg" alt="Pet Líder Logo" />
+          </div>
+          <div class="logo-txt">
+            <span>Centro de Estética</span>
+            <span>Pet Líder</span>
+          </div>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="servicos.html">Serviços</a></li>
+          <li><a href="unidade.html" class="active">Nossa Unidade</a></li>
+          <li><a href="index.html#contato" class="nav-cta">Fale Conosco</a></li>
+        </ul>
+        <button class="hamburger" id="hambBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="page-hero">
+      <div class="hero-glow"></div>
+      <div class="hero-deco">
+        <svg viewBox="0 0 24 24">
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+      </div>
+      <div class="hero-inner">
+        <div class="breadcrumb">
+          <a href="index.html">Início</a>
+          <span>›</span>
+          <span>Nossa Unidade</span>
+        </div>
+        <div class="hero-grid">
+          <div class="hero-left">
+            <h1>Venha nos <em>visitar</em></h1>
+            <p>
+              Estamos prontos para receber você e seu pet com todo o carinho e
+              cuidado que vocês merecem. Localização fácil, ambiente acolhedor.
+            </p>
+          </div>
+          <div class="hero-badge">
+            <div class="hero-badge-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </div>
+            <strong>Rua Campo Novo do Sul, 186</strong>
+            <span>São Paulo — SP</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INFO + COMO CHEGAR -->
+    <section class="sec-info" style="position: relative">
+      <div class="paw-canvas"></div>
+      <div class="info-wrap">
+        <div class="info-grid">
+          <!-- Card de informações -->
+          <div class="info-card rev">
+            <div class="info-card-title">Informações da Unidade</div>
+
+            <div class="info-item">
+              <div class="info-ico">
+                <svg viewBox="0 0 24 24">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <div class="info-txt">
+                <strong>Endereço</strong>
+                <span>Rua Campo Novo do Sul, 186<br />São Paulo — SP</span>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-ico">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </div>
+              <div class="info-txt">
+                <strong>Horário de Funcionamento</strong>
+                <span
+                  >Segunda a Sexta: 8h30 às 17h30<br />Sábado: 8h00 às 15h00<br />Domingo:
+                  Fechado</span
+                >
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-ico">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 10a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+                  />
+                </svg>
+              </div>
+              <div class="info-txt">
+                <strong>WhatsApp</strong>
+                <span>(11) 96494-4201</span>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-ico">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 8v4l3 3" />
+                </svg>
+              </div>
+              <div class="info-txt">
+                <strong>Referência</strong>
+                <span>Atrás do Burger King</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Como chegar -->
+          <div class="como-card rev d1">
+            <div>
+              <div class="s-tag">Localização</div>
+              <h2 class="como-title">Como chegar até nós</h2>
+              <p class="como-sub">
+                Fácil acesso por metrô, ônibus ou a pé. Estamos em uma região
+                bem conectada de São Paulo.
+              </p>
+            </div>
+
+            <div class="como-item">
+              <div class="como-item-ico metro">
+                <svg viewBox="0 0 24 24">
+                  <rect x="2" y="6" width="20" height="12" rx="2" />
+                  <path d="M12 12h.01" />
+                  <path d="M2 12h2" />
+                  <path d="M20 12h2" />
+                  <path d="M7 6V4" />
+                  <path d="M17 6V4" />
+                </svg>
+              </div>
+              <div class="como-txt">
+                <strong>Metrô Vila das Belezas</strong>
+                <span>Linha 5 – Lilás · Caminhada tranquila</span>
+              </div>
+              <span class="tempo-pill">5 min</span>
+            </div>
+
+            <div class="como-item">
+              <div class="como-item-ico ponto">
+                <svg viewBox="0 0 24 24">
+                  <path d="M8 6v6" />
+                  <path d="M15 6v6" />
+                  <path d="M2 12h19.6" />
+                  <path
+                    d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"
+                  />
+                  <circle cx="7" cy="18" r="2" />
+                  <circle cx="15" cy="18" r="2" />
+                </svg>
+              </div>
+              <div class="como-txt">
+                <strong>Giovanni Gronchi</strong>
+                <span>Av. Giovanni Gronchi · Ônibus e acesso fácil</span>
+              </div>
+              <span class="tempo-pill">10 min</span>
+            </div>
+
+            <div class="como-item">
+              <div class="como-item-ico ref">
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 11l19-9-9 19-2-8-8-2z" />
+                </svg>
+              </div>
+              <div class="como-txt">
+                <strong>Referência no bairro</strong>
+                <span>Atrás do Burger King — fácil de achar!</span>
+              </div>
+            </div>
+
+            <div class="como-item">
+              <div class="como-item-ico acess">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 8v4" />
+                  <path d="M12 16h.01" />
+                </svg>
+              </div>
+              <div class="como-txt">
+                <strong>Local acessível</strong>
+                <span>Estrutura adaptada para todos · Fácil acesso</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAPA -->
+    <section class="sec-mapa">
+      <div class="mapa-inner">
+        <div class="mapa-head rev">
+          <div>
+            <div class="s-tag">Onde estamos</div>
+            <h2 class="s-title">Rua Campo Novo do Sul, 186</h2>
+          </div>
+          <a
+            href="https://www.google.com/maps/search/Rua+Campo+Novo+do+Sul,+186,+São+Paulo"
+            target="_blank"
+            class="btn-maps"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            Abrir no Google Maps
+          </a>
+        </div>
+        <div class="mapa-frame rev d1">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3655.8!2d-46.7!3d-23.65!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sRua+Campo+Novo+do+Sul%2C+186%2C+S%C3%A3o+Paulo!5e0!3m2!1spt-BR!2sbr!4v1"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Localização Pet Líder"
+          >
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- HORÁRIOS -->
+    <section class="sec-hora">
+      <div class="hora-inner">
+        <div class="hora-txt rev">
+          <div class="s-tag">Funcionamento</div>
+          <h2 class="s-title">Horários de atendimento</h2>
+          <div
+            style="
+              width: 48px;
+              height: 2px;
+              background: linear-gradient(90deg, var(--mel), var(--mel2));
+              margin: 16px 0;
+            "
+          ></div>
+          <p>
+            Atendemos de segunda a sábado para cuidar do seu pet com todo o
+            carinho que ele merece. Agende pelo WhatsApp a qualquer hora!
+          </p>
+        </div>
+        <div class="hora-cards rev d1">
+          <div class="hora-card open">
+            <div class="hora-dia">
+              <div class="hora-dot verde"></div>
+              <div class="hora-dia-txt"><strong>Segunda a Sexta</strong></div>
+            </div>
+            <span class="hora-horario">8h30 — 17h30</span>
+          </div>
+          <div class="hora-card open">
+            <div class="hora-dia">
+              <div class="hora-dot verde"></div>
+              <div class="hora-dia-txt"><strong>Sábado</strong></div>
+            </div>
+            <span class="hora-horario">8h00 — 15h00</span>
+          </div>
+          <div class="hora-card closed">
+            <div class="hora-dia">
+              <div class="hora-dot cinza"></div>
+              <div class="hora-dia-txt"><strong>Domingo</strong></div>
+            </div>
+            <span class="hora-tag">Fechado</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="sec-cta" style="position: relative">
+      <div class="paw-canvas"></div>
+      <div class="cta-inner rev">
+        <div class="cta-txt">
+          <h2>Pronto para agendar?</h2>
+          <p>
+            Fale conosco pelo WhatsApp ou venha nos visitar.<br />Seu pet vai
+            adorar!
+          </p>
+        </div>
+        <div class="cta-btns">
+          <a
+            href="https://wa.me/5511964944201?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20hor%C3%A1rio!"
+            target="_blank"
+            class="btn-wapp"
+          >
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+              />
+            </svg>
+            Agendar pelo WhatsApp
+          </a>
+          <a href="servicos.html" class="btn-serv">Ver Serviços</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="foot-top">
+        <div class="foot-brand">
+          <a class="logo" href="index.html">
+            <div class="logo-icon logo-icon-img">
+              <img src="img/logo.jpg" alt="Pet Líder Logo" />
+            </div>
+            <div class="logo-txt">
+              <span>Centro de Estética</span
+              ><span style="color: var(--creme)">Pet Líder</span>
+            </div>
+          </a>
+          <p>
+            Cuidado especializado e carinho genuíno para o bem-estar do seu pet.
+          </p>
+        </div>
+        <div class="foot-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="servicos.html">Serviços</a></li>
+            <li><a href="unidade.html">Nossa Unidade</a></li>
+            <li><a href="index.html#contato">Contato</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Horário</h4>
+          <ul>
+            <li><a href="#">Seg – Sex: 8h30 às 17h30</a></li>
+            <li><a href="#">Sábado: 8h às 15h</a></li>
+            <li><a href="#">Domingo: Fechado</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Contato</h4>
+          <ul>
+            <li>
+              <a href="https://wa.me/5511964944201" target="_blank"
+                >(11) 96494-4201</a
+              >
+            </li>
+            <li><a href="#">Rua Campo Novo do Sul, 186</a></li>
+            <li><a href="#">São Paulo — SP</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bot">
+        <p>
+          &copy; 2025 Centro de Estética Pet Líder. Todos os direitos
+          reservados.
+        </p>
+        <p>Feito com cuidado e dedicação</p>
+      </div>
+    </footer>
+
+    <script src="js/nav.js"></script>
+    <script>
+      const ro = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("on");
+          }),
+        { threshold: 0.08 }
+      );
+      document.querySelectorAll(".rev").forEach((r) => ro.observe(r));
+      window.addEventListener("scroll", () => {
+        document.getElementById("navbar").style.boxShadow =
+          window.scrollY > 40 ? "0 4px 24px rgba(46,26,14,.12)" : "none";
+      });
+      document.getElementById("hambBtn").addEventListener("click", function () {
+        const l = document.querySelector(".nav-links");
+        const o = l.style.display === "flex";
+        l.style.cssText = o
+          ? ""
+          : "display:flex;flex-direction:column;position:fixed;top:70px;left:0;right:0;background:#FDFAF6;padding:24px;gap:18px;box-shadow:0 8px 32px rgba(46,26,14,.12);z-index:999;";
+      });
+      document.querySelectorAll(".nav-links a").forEach((a) =>
+        a.addEventListener("click", () => {
+          document.querySelector(".nav-links").style.cssText = "";
+        })
+      );
+    </script>
+  </body>
+</html>
